@@ -1,0 +1,417 @@
+[
+  {
+    "id": "f1324c7b-e583-477b-a761-83fec2bbc34c",
+    "name": "custom_design.v",
+    "type": "Logic (Verilator)",
+    "status": "Passed",
+    "duration": "0.0s",
+    "date": "2026-04-13T15:18:03.890Z",
+    "verilog": "module adder_4bit(\n    input clk,\n    input reset,\n    input  [3:0] a,\n    input  [3:0] b,\n    output [3:0] sum,\n    output       cout\n);\n\n    assign {cout, sum} = a + b;\n\nendmodule",
+    "analysis": {
+      "status": "Passed",
+      "syntax": {
+        "errors": [],
+        "warnings": [],
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "timing": {
+        "critical_path_ns": 1.42,
+        "max_frequency_mhz": 704.2,
+        "setup_margin_ns": 1.88,
+        "hold_margin_ns": 0.138,
+        "slack_ns": 8.58,
+        "slack_met": true,
+        "target_period_ns": 10,
+        "logic_levels": 1
+      },
+      "power": {
+        "dynamic_power_uw": 30,
+        "leakage_power_uw": 0,
+        "total_power_uw": 30,
+        "total_power_mw": 0.03,
+        "toggle_rate": 0.25,
+        "voltage_v": 1.1
+      },
+      "area": {
+        "flip_flops": 0,
+        "combinational_gates": 10,
+        "total_gate_equivalents": 10,
+        "estimated_area_um2": 14.4,
+        "technology_node": "45nm"
+      },
+      "drc": {
+        "overall_status": "PASS",
+        "checks": [
+          {
+            "name": "Module Declaration",
+            "status": "PASS",
+            "details": "Module properly declared"
+          },
+          {
+            "name": "Port Declarations",
+            "status": "PASS",
+            "details": "4 inputs, 2 outputs declared"
+          },
+          {
+            "name": "Clock Signal",
+            "status": "PASS",
+            "details": "Clock signal detected"
+          },
+          {
+            "name": "Reset Signal",
+            "status": "PASS",
+            "details": "Reset signal detected"
+          },
+          {
+            "name": "Module Closure",
+            "status": "PASS",
+            "details": "Module properly closed"
+          },
+          {
+            "name": "Sensitivity Lists",
+            "status": "PASS",
+            "details": "No always blocks found"
+          }
+        ],
+        "total_checks": 6,
+        "passed": 6,
+        "warnings": 0,
+        "failures": 0
+      }
+    },
+    "created_at": "2026-04-13T20:48:03.897120"
+  },
+  {
+    "id": "1dc12e8c-676a-4a76-88fe-eb0b3652bf4a",
+    "name": "custom_design.v",
+    "type": "Logic (Verilator)",
+    "status": "Passed",
+    "duration": "0.0s",
+    "date": "2026-04-13T15:15:18.156Z",
+    "verilog": "module adder4bit(\n    input clk,\n    input reset,\n    input  [3:0] a,\n    input  [3:0] b,\n    output [3:0] sum,\n    output       cout\n);\n\n    wire [3:0] carry;\n\n    assign carry[0] = a[0] & b[0];\n    assign sum[0] = a[0] ^ b[0];\n\n    assign carry[1] = (a[1] & b[1]) | (a[1] & carry[0]) | (b[1] & carry[0]);\n    assign sum[1] = a[1] ^ b[1] ^ carry[0];\n\n    assign carry[2] = (a[2] & b[2]) | (a[2] & carry[1]) | (b[2] & carry[1]);\n    assign sum[2] = a[2] ^ b[2] ^ carry[1];\n\n    assign carry[3] = (a[3] & b[3]) | (a[3] & carry[2]) | (b[3] & carry[2]);\n    assign sum[3] = a[3] ^ b[3] ^ carry[2];\n\n    assign cout = carry[3];\n\nendmodule",
+    "analysis": {
+      "status": "Passed",
+      "syntax": {
+        "errors": [],
+        "warnings": [],
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "timing": {
+        "critical_path_ns": 4.27,
+        "max_frequency_mhz": 234.2,
+        "setup_margin_ns": 0.36,
+        "hold_margin_ns": 0.134,
+        "slack_ns": 5.73,
+        "slack_met": true,
+        "target_period_ns": 10,
+        "logic_levels": 6
+      },
+      "power": {
+        "dynamic_power_uw": 30,
+        "leakage_power_uw": 0.04,
+        "total_power_uw": 30,
+        "total_power_mw": 0.03,
+        "toggle_rate": 0.25,
+        "voltage_v": 1.1
+      },
+      "area": {
+        "flip_flops": 0,
+        "combinational_gates": 36,
+        "total_gate_equivalents": 36,
+        "estimated_area_um2": 51.8,
+        "technology_node": "45nm"
+      },
+      "drc": {
+        "overall_status": "PASS",
+        "checks": [
+          {
+            "name": "Module Declaration",
+            "status": "PASS",
+            "details": "Module properly declared"
+          },
+          {
+            "name": "Port Declarations",
+            "status": "PASS",
+            "details": "4 inputs, 2 outputs declared"
+          },
+          {
+            "name": "Clock Signal",
+            "status": "PASS",
+            "details": "Clock signal detected"
+          },
+          {
+            "name": "Reset Signal",
+            "status": "PASS",
+            "details": "Reset signal detected"
+          },
+          {
+            "name": "Module Closure",
+            "status": "PASS",
+            "details": "Module properly closed"
+          },
+          {
+            "name": "Sensitivity Lists",
+            "status": "PASS",
+            "details": "No always blocks found"
+          }
+        ],
+        "total_checks": 6,
+        "passed": 6,
+        "warnings": 0,
+        "failures": 0
+      }
+    },
+    "created_at": "2026-04-13T20:45:18.158783"
+  },
+  {
+    "id": "a7b3333d-db8f-497a-b94a-aa81d7309f22",
+    "name": "custom_design.v",
+    "type": "Logic (Verilator)",
+    "status": "Passed",
+    "duration": "0.0s",
+    "date": "2026-04-13T13:59:41.772Z",
+    "verilog": "module counter(\n    input clk,\n    input reset,\n    input  wire clk,\n    input  wire rst,\n    output reg [3:0] count\n);\n\nalways @ (posedge clk or posedge rst) begin\n    if (rst) begin\n        count <= 4'd0;\n    end else begin\n        count <= count + 1;\n    end\nend\n\nendmodule",
+    "analysis": {
+      "status": "Passed",
+      "syntax": {
+        "errors": [],
+        "warnings": [],
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "timing": {
+        "critical_path_ns": 1.8,
+        "max_frequency_mhz": 555.6,
+        "setup_margin_ns": 1.68,
+        "hold_margin_ns": 0.138,
+        "slack_ns": 8.2,
+        "slack_met": true,
+        "target_period_ns": 10,
+        "logic_levels": 1
+      },
+      "power": {
+        "dynamic_power_uw": 33,
+        "leakage_power_uw": 0.36,
+        "total_power_uw": 33.4,
+        "total_power_mw": 0.0334,
+        "toggle_rate": 0.25,
+        "voltage_v": 1.1
+      },
+      "area": {
+        "flip_flops": 5,
+        "combinational_gates": 16,
+        "total_gate_equivalents": 46,
+        "estimated_area_um2": 66.2,
+        "technology_node": "45nm"
+      },
+      "drc": {
+        "overall_status": "PASS",
+        "checks": [
+          {
+            "name": "Module Declaration",
+            "status": "PASS",
+            "details": "Module properly declared"
+          },
+          {
+            "name": "Port Declarations",
+            "status": "PASS",
+            "details": "4 inputs, 1 outputs declared"
+          },
+          {
+            "name": "Clock Signal",
+            "status": "PASS",
+            "details": "Clock signal detected"
+          },
+          {
+            "name": "Reset Signal",
+            "status": "PASS",
+            "details": "Reset signal detected"
+          },
+          {
+            "name": "Module Closure",
+            "status": "PASS",
+            "details": "Module properly closed"
+          },
+          {
+            "name": "Sensitivity Lists",
+            "status": "PASS",
+            "details": "1/1 always blocks have sensitivity lists"
+          }
+        ],
+        "total_checks": 6,
+        "passed": 6,
+        "warnings": 0,
+        "failures": 0
+      }
+    },
+    "created_at": "2026-04-13T19:29:41.775679"
+  },
+  {
+    "id": "19ef4c1a-57ae-4f49-891d-f4944a7eb290",
+    "name": "custom_design.v",
+    "type": "Logic (Verilator)",
+    "status": "Passed",
+    "duration": "0.1s",
+    "date": "2026-04-13T13:36:54.015Z",
+    "verilog": "module counter(\n    input clk,\n    input reset,output reg [3:0] count);\n    reg [3:0] counter_reg;\n\n    // initialize the counter to 0\n    counter_reg <= 0;\n\n    // increment the counter by 1\n    always @(posedge clk) begin\n        counter_reg <= counter_reg + 1;\n    end\n\n    // generate the output reg [3:0] count @(posedge clk) begin\n        count <= counter_reg;\n    end\nendmodule",
+    "analysis": {
+      "status": "Passed",
+      "syntax": {
+        "errors": [],
+        "warnings": [],
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "timing": {
+        "critical_path_ns": 2.02,
+        "max_frequency_mhz": 495,
+        "setup_margin_ns": 1.56,
+        "hold_margin_ns": 0.133,
+        "slack_ns": 7.98,
+        "slack_met": true,
+        "target_period_ns": 10,
+        "logic_levels": 1
+      },
+      "power": {
+        "dynamic_power_uw": 61,
+        "leakage_power_uw": 0.52,
+        "total_power_uw": 61.5,
+        "total_power_mw": 0.0615,
+        "toggle_rate": 0.25,
+        "voltage_v": 1.1
+      },
+      "area": {
+        "flip_flops": 15,
+        "combinational_gates": 52,
+        "total_gate_equivalents": 142,
+        "estimated_area_um2": 204.5,
+        "technology_node": "45nm"
+      },
+      "drc": {
+        "overall_status": "PASS",
+        "checks": [
+          {
+            "name": "Module Declaration",
+            "status": "PASS",
+            "details": "Module properly declared"
+          },
+          {
+            "name": "Port Declarations",
+            "status": "PASS",
+            "details": "2 inputs, 2 outputs declared"
+          },
+          {
+            "name": "Clock Signal",
+            "status": "PASS",
+            "details": "Clock signal detected"
+          },
+          {
+            "name": "Reset Signal",
+            "status": "PASS",
+            "details": "Reset signal detected"
+          },
+          {
+            "name": "Module Closure",
+            "status": "PASS",
+            "details": "Module properly closed"
+          },
+          {
+            "name": "Sensitivity Lists",
+            "status": "PASS",
+            "details": "1/1 always blocks have sensitivity lists"
+          }
+        ],
+        "total_checks": 6,
+        "passed": 6,
+        "warnings": 0,
+        "failures": 0
+      }
+    },
+    "created_at": "2026-04-13T19:06:54.027877"
+  },
+  {
+    "id": "5ee4ffae-173d-4b6c-9d4c-052f86456bb5",
+    "name": "custom_design.v",
+    "type": "Logic (Verilator)",
+    "status": "Passed",
+    "duration": "0.1s",
+    "date": "2026-04-12T13:04:57.218Z",
+    "verilog": "module counter(\n    input clk,\n    input reset,\n    output reg [3:0] count\n);\n\nalways @(posedge clk or posedge reset) begin\n    if (reset)\n        count <= 4'b0000;\n    else\n        count <= count + 1;\nend\n\nendmodule",
+    "analysis": {
+      "status": "Passed",
+      "syntax": {
+        "errors": [],
+        "warnings": [],
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "timing": {
+        "critical_path_ns": 1.8,
+        "max_frequency_mhz": 555.6,
+        "setup_margin_ns": 1.68,
+        "hold_margin_ns": 0.067,
+        "slack_ns": 8.2,
+        "slack_met": true,
+        "target_period_ns": 10,
+        "logic_levels": 1
+      },
+      "power": {
+        "dynamic_power_uw": 29,
+        "leakage_power_uw": 0.28,
+        "total_power_uw": 29.3,
+        "total_power_mw": 0.0293,
+        "toggle_rate": 0.25,
+        "voltage_v": 1.1
+      },
+      "area": {
+        "flip_flops": 5,
+        "combinational_gates": 16,
+        "total_gate_equivalents": 46,
+        "estimated_area_um2": 66.2,
+        "technology_node": "45nm"
+      },
+      "drc": {
+        "overall_status": "PASS",
+        "checks": [
+          {
+            "name": "Module Declaration",
+            "status": "PASS",
+            "details": "Module properly declared"
+          },
+          {
+            "name": "Port Declarations",
+            "status": "PASS",
+            "details": "2 inputs, 1 outputs declared"
+          },
+          {
+            "name": "Clock Signal",
+            "status": "PASS",
+            "details": "Clock signal detected"
+          },
+          {
+            "name": "Reset Signal",
+            "status": "PASS",
+            "details": "Reset signal detected"
+          },
+          {
+            "name": "Module Closure",
+            "status": "PASS",
+            "details": "Module properly closed"
+          },
+          {
+            "name": "Sensitivity Lists",
+            "status": "PASS",
+            "details": "1/1 always blocks have sensitivity lists"
+          }
+        ],
+        "total_checks": 6,
+        "passed": 6,
+        "warnings": 0,
+        "failures": 0
+      }
+    },
+    "created_at": "2026-04-12T18:34:57.243712"
+  }
+]
